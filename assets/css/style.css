@@ -1,0 +1,2049 @@
+/* ============================================================
+   RPL SMKN 2 Balikpapan — Main Stylesheet
+   Design Variatif & Modern (Light Mode: 60% Biru, 30% Kuning, 10% Merah)
+   ============================================================ */
+
+/* ---------- CSS Variables ---------- */
+:root {
+  /* 60% BIRU */
+  --blue-primary:       #1d4ed8; /* Biru Utama */
+  --blue-dark:          #0f295e; /* Biru Gelap Kontras */
+  --blue-hover:         #1e40af; /* Biru Hover */
+  --blue-light:         #eff6ff; /* Latar Biru Sangat Lembut */
+  --blue-surface:       #f0f7ff; /* Surface Card Biru */
+  --blue-border:        #bfdbfe; /* Garis Tepi Biru Lembut */
+  --blue-border-strong: #93c5fd;
+
+  /* 30% KUNING / EMAS */
+  --yellow-primary:     #eab308; /* Emas Padi */
+  --yellow-dark:        #a16207; /* Teks Kuning Gelap */
+  --yellow-light:       #fefce8; /* Latar Kuning Lembut */
+  --yellow-border:      #fde047; /* Border Kuning */
+  --yellow-tag-bg:      #fef9c3; /* Chip Kuning */
+
+  /* 10% MERAH */
+  --red-primary:        #dc2626; /* Merah Pita SMKN 2 */
+  --red-light:          #fee2e2; /* Latar Merah Lembut */
+  --red-border:         #fca5a5; /* Border Merah */
+
+  /* Netral Terang */
+  --bg-main:            #f8fafc;
+  --bg-alt:             #f1f6fd;
+  --card-bg:            #ffffff;
+  --text-main:          #1e293b;
+  --text-muted:         #475569;
+  --text-light:         #64748b;
+
+  --radius-lg:          20px;
+  --radius-md:          14px;
+  --radius-sm:          8px;
+  
+  --shadow-sm:          0 4px 12px rgba(15, 41, 94, 0.05);
+  --shadow-md:          0 12px 30px rgba(15, 41, 94, 0.08);
+  --shadow-lg:          0 20px 45px rgba(15, 41, 94, 0.12);
+  --shadow-hover:       0 18px 36px rgba(29, 78, 216, 0.14);
+  
+  --transition:         0.28s cubic-bezier(.4, 0, .2, 1);
+  --nav-h:              76px;
+}
+
+/* ---------- Reset & Base ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-h);
+}
+
+body {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- Typography & Utility ---------- */
+.highlight-blue {
+  color: var(--blue-primary);
+}
+
+.highlight-gold {
+  color: var(--yellow-dark);
+}
+
+/* ============================================================
+   NAVBAR (Menu Bergaris Putih di Bawah Tulisan)
+   ============================================================ */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-h);
+  background: var(--blue-primary);
+  border-bottom: 3px solid var(--yellow-primary);
+  z-index: 1000;
+  box-shadow: 0 4px 20px rgba(29, 78, 216, 0.22);
+  transition: all var(--transition);
+}
+
+.navbar.scrolled {
+  background: var(--blue-hover);
+  box-shadow: 0 6px 24px rgba(15, 41, 94, 0.35);
+}
+
+.nav-container {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  transition: opacity var(--transition);
+}
+
+.nav-brand:hover {
+  opacity: 0.92;
+}
+
+.nav-logo {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.nav-title-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.nav-subtitle {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--yellow-primary);
+  letter-spacing: 0.04em;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Tombol Menu: Garis Putih di Bawah Tulisan */
+.nav-link {
+  position: relative;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: transparent;
+  border: none;
+  transition: color var(--transition);
+  white-space: nowrap;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 12px;
+  right: 12px;
+  height: 3px;
+  background: #ffffff;
+  border-radius: 2px;
+  opacity: 0;
+  transform: scaleX(0);
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+.nav-link:hover {
+  color: var(--yellow-primary);
+}
+
+.nav-link:hover::after {
+  opacity: 0.6;
+  transform: scaleX(1);
+}
+
+.nav-link.active {
+  color: #ffffff;
+}
+
+.nav-link.active::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 3px;
+  background: #ffffff;
+  border-radius: 99px;
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+.hamburger.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* ============================================================
+   PAGE LAYOUT & HERO COMPONENTS
+   ============================================================ */
+.page-content {
+  min-height: calc(100vh - 200px);
+}
+
+.section {
+  padding: 76px 0;
+  position: relative;
+}
+
+/* Page Header Banner untuk Sub-Page */
+.page-banner {
+  padding-top: calc(var(--nav-h) + 40px);
+  padding-bottom: 36px;
+  background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+  border-bottom: 1px solid var(--blue-border);
+  text-align: center;
+  position: relative;
+}
+
+.page-title {
+  font-size: clamp(2rem, 3.8vw, 2.75rem);
+  font-weight: 800;
+  color: var(--blue-dark);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.page-lead {
+  font-size: 1rem;
+  color: var(--text-muted);
+  max-width: 640px;
+  margin: 10px auto 0;
+}
+
+/* ============================================================
+   HALAMAN 1: HOME (DESIGN VARIATIF & ELEGAN)
+   ============================================================ */
+.hero-section {
+  padding-top: calc(var(--nav-h) + 46px);
+  padding-bottom: 84px;
+  background: linear-gradient(180deg, #eff6ff 0%, #ffffff 50%, #f8fafc 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg-shapes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.shape-blue-light {
+  position: absolute;
+  top: -120px;
+  left: -120px;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  background: rgba(37, 99, 235, 0.08);
+  filter: blur(90px);
+}
+
+.shape-yellow-light {
+  position: absolute;
+  top: 25%;
+  right: -100px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: rgba(234, 179, 8, 0.09);
+  filter: blur(90px);
+}
+
+.hero-welcome-wrapper {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.hero-center-logo {
+  width: 155px;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto 22px;
+  background: transparent;
+  border: none;
+  filter: drop-shadow(0 10px 24px rgba(29, 78, 216, 0.16));
+  animation: subtleFloat 4s ease-in-out infinite;
+}
+
+@keyframes subtleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.hero-welcome-title {
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  font-weight: 900;
+  color: var(--blue-dark);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  max-width: 900px;
+  margin: 0 auto 8px;
+  text-transform: uppercase;
+}
+
+.hero-welcome-school {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--yellow-dark);
+  letter-spacing: 0.03em;
+}
+
+/* ============================================================
+   SWIPE CAROUSEL (4 PILAR MATERI JURUSAN)
+   ============================================================ */
+.cards-swipe-section {
+  max-width: 900px;
+  margin: 0 auto 50px;
+  position: relative;
+}
+
+.swipe-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.swipe-hint-text {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--blue-primary);
+  background: var(--blue-light);
+  border: 1px solid var(--blue-border);
+  padding: 6px 14px;
+  border-radius: 50px;
+  letter-spacing: 0.02em;
+}
+
+.swipe-nav-btns {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.swipe-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--blue-primary);
+  color: #ffffff;
+  border: 2px solid var(--yellow-primary);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.2);
+  transition: all var(--transition);
+}
+
+.swipe-btn:hover {
+  background: var(--yellow-primary);
+  color: var(--blue-dark);
+  transform: scale(1.08);
+}
+
+.swipe-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.swipe-container {
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  border-radius: var(--radius-lg);
+  padding: 6px 2px;
+}
+
+.swipe-container.grabbing {
+  cursor: grabbing;
+}
+
+.swipe-track {
+  display: flex;
+  transition: transform 0.42s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
+}
+
+.swipe-slide {
+  min-width: 100%;
+  box-sizing: border-box;
+  padding: 4px;
+}
+
+.swipe-slide .pillar-card {
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Dots Indikator Swipe */
+.swipe-indicators {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.indicator-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all var(--transition);
+}
+
+.indicator-dot:hover {
+  background: var(--blue-border-strong);
+}
+
+.indicator-dot.active {
+  width: 28px;
+  border-radius: 99px;
+  background: var(--blue-primary);
+  box-shadow: 0 2px 8px rgba(29, 78, 216, 0.35);
+}
+
+/* Home 4 Pilar Grid (Bervariatif & Terstruktur) */
+.home-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  max-width: 1040px;
+  margin: 0 auto 40px;
+}
+
+.pillar-card {
+  background: var(--card-bg);
+  border: 1px solid var(--blue-border);
+  border-radius: var(--radius-lg);
+  padding: 32px 30px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.pillar-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--blue-primary);
+}
+
+/* Variasi Warna Aksen Setiap Pilar */
+.pillar-card.pillar-blue {
+  border-top: 5px solid var(--blue-primary);
+}
+
+.pillar-card.pillar-gold {
+  border-top: 5px solid var(--yellow-primary);
+}
+
+.pillar-card.pillar-red {
+  border-top: 5px solid var(--red-primary);
+}
+
+.pillar-card.pillar-navy {
+  border-top: 5px solid var(--blue-dark);
+}
+
+.pillar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.pillar-num {
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.05em;
+}
+
+.pillar-blue .pillar-num { background: #dbeafe; color: #1e40af; }
+.pillar-gold .pillar-num { background: #fef9c3; color: #854d0e; }
+.pillar-red .pillar-num  { background: #fee2e2; color: #991b1b; }
+.pillar-navy .pillar-num { background: #e0e7ff; color: #3730a3; }
+
+.pillar-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--blue-dark);
+  margin-bottom: 12px;
+}
+
+.pillar-desc {
+  font-size: 0.96rem;
+  color: #334155;
+  text-align: justify;
+  line-height: 1.85;
+}
+
+/* Tags Chip di Bawah Card Pilar */
+.pillar-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--blue-light);
+}
+
+.p-tag {
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 50px;
+  background: var(--blue-light);
+  color: var(--blue-primary);
+  border: 1px solid var(--blue-border);
+}
+
+/* Infografis Sekilas RPL Grid */
+.infographic-wrapper {
+  max-width: 1040px;
+  margin: 0 auto 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Card Apa Itu RPL Lebar Penuh */
+.info-full-card {
+  background: var(--card-bg);
+  border: 1px solid var(--blue-border);
+  border-left: 6px solid var(--blue-primary);
+  border-radius: var(--radius-lg);
+  padding: 32px 34px;
+  box-shadow: var(--shadow-sm);
+  background: linear-gradient(180deg, #ffffff 0%, #f0f7ff 100%);
+  transition: all var(--transition);
+}
+
+.info-full-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.info-dual-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.info-box-card {
+  background: var(--card-bg);
+  border: 1px solid var(--blue-border);
+  border-radius: var(--radius-lg);
+  padding: 28px 28px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  transition: all var(--transition);
+}
+
+.info-box-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.info-card-study {
+  border-top: 5px solid var(--blue-primary);
+}
+
+.info-card-gold {
+  border-top: 5px solid var(--yellow-primary);
+  background: linear-gradient(180deg, #ffffff 0%, #fefce8 100%);
+}
+
+.info-card-title {
+  font-size: 1.22rem;
+  font-weight: 800;
+  color: var(--blue-dark);
+  margin-bottom: 12px;
+  letter-spacing: -0.01em;
+}
+
+.info-card-text {
+  font-size: 0.98rem;
+  color: #334155;
+  line-height: 1.9;
+  text-align: justify;
+}
+
+/* List Apa Saja yang Dipelajari (8 Item Terstruktur Padat) */
+.study-list-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 8px;
+  align-content: start;
+}
+
+.study-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--blue-light);
+  border: 1px solid var(--blue-border);
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition);
+}
+
+.study-item:hover {
+  background: #ffffff;
+  border-color: var(--blue-primary);
+  box-shadow: 0 4px 10px rgba(29, 78, 216, 0.08);
+  transform: translateX(2px);
+}
+
+.study-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--blue-primary);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.study-name {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--blue-dark);
+  line-height: 1.35;
+}
+
+/* List Prospek Pekerjaan (6 Kartu Berbobot Mengisi Ruang Seimbang) */
+.prospects-vertical-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+  flex-grow: 1;
+  justify-content: space-between;
+}
+
+.prospect-card-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #ffffff;
+  border: 1px solid var(--blue-border);
+  border-left: 4px solid var(--yellow-primary);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition);
+}
+
+.prospect-card-item:hover {
+  background: var(--yellow-tag-bg);
+  border-color: var(--yellow-primary);
+  transform: translateX(3px);
+  box-shadow: 0 4px 10px rgba(234, 179, 8, 0.12);
+}
+
+.prospect-bullet {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blue-primary);
+  flex-shrink: 0;
+}
+
+.prospect-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--blue-dark);
+}
+
+/* Callout Banner di Bagian Bawah Home */
+.home-cta-box {
+  max-width: 1040px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-primary) 100%);
+  border-radius: var(--radius-lg);
+  padding: 36px 40px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  box-shadow: var(--shadow-md);
+  border: 2px solid var(--yellow-primary);
+}
+
+.cta-text-side h3 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+  color: #ffffff;
+}
+
+.cta-text-side p {
+  font-size: 0.95rem;
+  color: #e0f2fe;
+  line-height: 1.7;
+}
+
+.cta-action-side {
+  display: flex;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.btn-cta {
+  padding: 10px 22px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  border-radius: 50px;
+  transition: all var(--transition);
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.btn-cta-gold {
+  background: var(--yellow-primary);
+  color: var(--blue-dark);
+}
+
+.btn-cta-gold:hover {
+  background: #fde047;
+  transform: translateY(-2px);
+}
+
+.btn-cta-outline {
+  border: 2px solid #ffffff;
+  color: #ffffff;
+}
+
+.btn-cta-outline:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+/* ============================================================
+   HALAMAN 2: STORY (TIMELINE & SHOWCASE OUTFIT)
+   ============================================================ */
+.story-wrapper {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.story-main-card {
+  background: var(--card-bg);
+  border: 1px solid var(--blue-border);
+  border-left: 6px solid var(--blue-primary);
+  border-radius: var(--radius-lg);
+  padding: 36px 38px;
+  box-shadow: var(--shadow-sm);
+}
+
+.section-h2 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--blue-dark);
+  margin-bottom: 16px;
+  position: relative;
+  display: inline-block;
+}
+
+.section-h2::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 44px;
+  height: 3px;
+  background: var(--yellow-primary);
+  border-radius: 2px;
+}
+
+.story-fulltext {
+  font-size: 1rem;
+  color: #334155;
+  line-height: 2;
+  text-align: justify;
+}
+
+/* Timeline Perjalanan Singkat */
+.timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.timeline-card {
+  background: var(--blue-light);
+  border: 1px solid var(--blue-border);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  transition: all var(--transition);
+}
+
+.timeline-card:hover {
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+  border-color: var(--yellow-primary);
+  transform: translateY(-3px);
+}
+
+.timeline-year {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--blue-primary);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.timeline-role {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--blue-dark);
+  line-height: 1.4;
+}
+
+/* Showcase Outfit */
+.outfit-showcase-box {
+  background: var(--card-bg);
+  border: 1px solid var(--blue-border);
+  border-radius: var(--radius-lg);
+  padding: 38px;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.outfit-photo-side {
+  text-align: center;
+}
+
+.outfit-photo {
+  max-width: 320px;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  border: 4px solid #ffffff;
+  box-shadow: var(--shadow-md);
+  outline: 2px solid var(--blue-border);
+  margin: 0 auto;
+}
+
+.outfit-info-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.outfit-desc {
+  font-size: 0.98rem;
+  color: #334155;
+  line-height: 1.9;
+  text-align: justify;
+}
+
+.outfit-points-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.outfit-point-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--blue-light);
+  border: 1px solid var(--blue-border);
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--blue-dark);
+}
+
+.point-dot {
+  width: 10px;
+  height: 10px;
+  background: var(--yellow-primary);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   HALAMAN 3: LOGO (SPLIT SHOWCASE & 5 ELEMEN FILOSOFI)
+   ============================================================ */
+.logo-page-container {
+  max-width: 1060px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.logo-split-card {
+  background: var(--card-bg);
+  border: 1px solid var(--blue-border);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.logo-visual-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #eff6ff 0%, #fefce8 100%);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--blue-border);
+}
+
+.logo-center-img {
+  width: 220px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 18px rgba(29, 78, 216, 0.2));
+}
+
+.logo-main-text {
+  font-size: 1rem;
+  color: #334155;
+  line-height: 2;
+  text-align: justify;
+}
+
+/* Dekonstruksi 5 Elemen Logo (Format Makna & Filosofi) */
+.logo-elements-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.element-card {
+  background: var(--card-bg);
+  border: 1px solid var(--blue-border);
+  border-left: 5px solid var(--blue-primary);
+  border-radius: var(--radius-md);
+  padding: 26px 28px;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.element-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--yellow-primary);
+}
+
+.element-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.element-badge-num {
+  font-size: 0.85rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  color: var(--blue-dark);
+  background: var(--yellow-tag-bg);
+  border: 1px solid var(--yellow-border);
+  flex-shrink: 0;
+}
+
+.element-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--blue-dark);
+}
+
+.element-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  background: var(--blue-light);
+  border: 1px solid var(--blue-border);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+}
+
+.detail-block h5 {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--blue-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+
+.detail-block p {
+  font-size: 0.92rem;
+  color: #334155;
+  line-height: 1.75;
+}
+
+/* ============================================================
+   HALAMAN 4: GURU JURUSAN (FRAME FOTO LINGKARAN KUNING)
+   ============================================================ */
+.teachers-container {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.teachers-profiles-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.teacher-profile-card {
+  background: var(--card-bg);
+  border: 1px solid var(--blue-border);
+  border-radius: var(--radius-lg);
+  padding: 30px 20px 28px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.teacher-profile-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--blue-primary);
+}
+
+.teacher-profile-card.lead-card {
+  border-top: 5px solid var(--yellow-primary);
+}
+
+.teacher-profile-card.member-card {
+  border-top: 5px solid var(--blue-primary);
+}
+
+/* Frame Foto Lingkaran Warna Kuning */
+.teacher-photo-circle {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid var(--yellow-primary);
+  box-shadow: 0 8px 22px rgba(234, 179, 8, 0.28);
+  margin: 0 auto;
+  background: #f1f5f9;
+  flex-shrink: 0;
+  transition: transform var(--transition);
+}
+
+.teacher-profile-card:hover .teacher-photo-circle {
+  transform: scale(1.05);
+  box-shadow: 0 10px 28px rgba(234, 179, 8, 0.38);
+}
+
+.teacher-circle-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.teacher-circle-img.img-top {
+  object-position: top center;
+  transform: scale(1.1);
+  transform-origin: top center;
+}
+
+.teacher-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.teacher-badge-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 50px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.badge-lead {
+  background: var(--yellow-tag-bg);
+  color: var(--yellow-dark);
+  border: 1px solid var(--yellow-border);
+}
+
+.badge-kejuruan {
+  background: var(--blue-light);
+  color: var(--blue-primary);
+  border: 1px solid var(--blue-border);
+}
+
+.teacher-name-h2 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--blue-dark);
+  line-height: 1.35;
+  margin-top: 2px;
+}
+
+.teacher-desc-text {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  margin-top: 2px;
+}
+
+.teacher-subject-badge.rpl     { background: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
+.teacher-subject-badge.tkj     { background: #e0e7ff; color: #3730a3; border: 1px solid #c7d2fe; }
+.teacher-subject-badge.math    { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+.teacher-subject-badge.english { background: #fae8ff; color: #86198f; border: 1px solid #f5d0fe; }
+.teacher-subject-badge.agama   { background: #fef9c3; color: #854d0e; border: 1px solid #fef08a; }
+.teacher-subject-badge.dkv     { background: #ffedd5; color: #9a3412; border: 1px solid #fed7aa; }
+.teacher-subject-badge.bk      { background: #ccfbf1; color: #115e59; border: 1px solid #99f6e4; }
+.teacher-subject-badge.pjok    { background: #fed7aa; color: #9a3412; border: 1px solid #fdba74; }
+.teacher-subject-badge.sejarah { background: #fef3c7; color: #78350f; border: 1px solid #fde68a; }
+.teacher-subject-badge.coding  { background: #dbeafe; color: #1d4ed8; border: 1px solid #93c5fd; }
+.teacher-subject-badge.indo    { background: #e0f2fe; color: #075985; border: 1px solid #bae6fd; }
+.teacher-subject-badge.pkn     { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+
+.teacher-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--blue-dark);
+  line-height: 1.45;
+  margin-top: 4px;
+}
+
+/* ============================================================
+   HALAMAN 5: KEGIATAN RUTINAN (MAGAZINE SHOWCASE)
+   ============================================================ */
+.kegiatan-container {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.kegiatan-hero-card {
+  background: var(--card-bg);
+  border: 1px solid var(--blue-border);
+  border-radius: var(--radius-lg);
+  padding: 38px;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 38px;
+  align-items: center;
+}
+
+.kegiatan-photo-wrap {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 2px solid var(--blue-border);
+  box-shadow: var(--shadow-md);
+}
+
+.kegiatan-full-img {
+  width: 100%;
+  height: 330px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.kegiatan-photo-wrap:hover .kegiatan-full-img {
+  transform: scale(1.03);
+}
+
+.photo-caption {
+  background: var(--blue-light);
+  color: var(--blue-dark);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: center;
+  padding: 10px 14px;
+  border-top: 1px solid var(--blue-border);
+}
+
+.kegiatan-clean-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.kegiatan-fulltext {
+  font-size: 1rem;
+  color: #334155;
+  line-height: 2;
+  text-align: justify;
+}
+
+/* 3 Pilar Belbar (Variasi Visual) */
+.belbar-section-label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--blue-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 6px 14px;
+  background: var(--blue-light);
+  border: 1px solid var(--blue-border);
+  border-radius: 50px;
+  display: inline-block;
+  margin-bottom: -8px;
+}
+
+.belbar-badge-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--yellow-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: var(--yellow-tag-bg);
+  border: 1px solid var(--yellow-border);
+  padding: 4px 12px;
+  border-radius: 50px;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+/* Statistik kecil di dalam kegiatan hero */
+.kegiatan-stats-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.kegiatan-stat-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--blue-light);
+  border: 1px solid var(--blue-border);
+  border-radius: var(--radius-md);
+  padding: 10px 18px;
+  flex: 1;
+  min-width: 70px;
+}
+
+.stat-num {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--blue-primary);
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-align: center;
+  margin-top: 2px;
+}
+
+.belbar-features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.belbar-feat-card {
+  background: var(--card-bg);
+  border: 1px solid var(--blue-border);
+  border-radius: var(--radius-md);
+  padding: 26px 22px;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.belbar-feat-card.belbar-blue {
+  border-top: 5px solid var(--blue-primary);
+}
+
+.belbar-feat-card.belbar-gold {
+  border-top: 5px solid var(--yellow-primary);
+}
+
+.belbar-feat-card.belbar-red {
+  border-top: 5px solid var(--red-primary);
+}
+
+.belbar-feat-icon {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--blue-light);
+  -webkit-text-stroke: 2px var(--blue-border-strong);
+  line-height: 1;
+  margin-bottom: 12px;
+  letter-spacing: -0.04em;
+}
+
+.belbar-feat-card.belbar-gold .belbar-feat-icon {
+  color: var(--yellow-light);
+  -webkit-text-stroke: 2px var(--yellow-border);
+}
+
+.belbar-feat-card.belbar-red .belbar-feat-icon {
+  color: var(--red-light);
+  -webkit-text-stroke: 2px var(--red-border);
+}
+
+.belbar-feat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--yellow-primary);
+}
+
+.belbar-feat-card h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--blue-dark);
+  margin-bottom: 8px;
+}
+
+.belbar-feat-card p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+/* ============================================================
+   FOOTER (60% Biru Tua, 30% Kuning, 10% Merah - Rich Multi-Column)
+   ============================================================ */
+.footer {
+  background: #0b1f48;
+  color: #ffffff;
+  border-top: 4px solid var(--yellow-primary);
+  padding: 56px 0 26px;
+}
+
+.footer-main-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1.4fr;
+  gap: 48px;
+  margin-bottom: 36px;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer-logo {
+  height: 52px;
+  width: auto;
+  object-fit: contain;
+  background: transparent;
+  border: none;
+  padding: 0;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25));
+}
+
+.footer-brand-title {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.footer-brand-sub {
+  font-size: 0.82rem;
+  color: var(--yellow-primary);
+  font-weight: 600;
+}
+
+.footer-desc-text {
+  font-size: 0.88rem;
+  color: #cbd5e1;
+  line-height: 1.85;
+  text-align: justify;
+}
+
+.footer-motto-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(234, 179, 8, 0.12);
+  border: 1px solid var(--yellow-primary);
+  color: var(--yellow-primary);
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  width: fit-content;
+}
+
+.footer-col-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #ffffff;
+  position: relative;
+  padding-bottom: 8px;
+  display: inline-block;
+}
+
+.footer-col-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 32px;
+  height: 3px;
+  background: var(--yellow-primary);
+  border-radius: 2px;
+}
+
+.footer-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-nav-list a {
+  font-size: 0.88rem;
+  color: #e2e8f0;
+  font-weight: 500;
+  transition: all var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-nav-list a::before {
+  content: '>';
+  color: var(--yellow-primary);
+  font-size: 0.75rem;
+  font-weight: 800;
+  transition: transform var(--transition);
+}
+
+.footer-nav-list a:hover {
+  color: var(--yellow-primary);
+  transform: translateX(4px);
+}
+
+.footer-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.86rem;
+  color: #cbd5e1;
+  line-height: 1.6;
+}
+
+.footer-info-item strong {
+  color: #ffffff;
+  min-width: 78px;
+  flex-shrink: 0;
+}
+
+.footer-bottom-bar {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.82rem;
+  color: #94a3b8;
+}
+
+.footer-bottom-bar p {
+  color: #cbd5e1;
+}
+
+.footer-dev-credit {
+  color: var(--yellow-primary);
+  font-weight: 600;
+}
+
+/* ============================================================
+   HALAMAN 6: WEB DEVELOPER (PROFIL TIM & DOKUMENTASI)
+   ============================================================ */
+.devpage-wrapper {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+/* Grid Tim Developer (5 Kolom Seimbang) */
+.dev-team-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.dev-member-card {
+  background: var(--card-bg);
+  border: 1px solid var(--blue-border);
+  border-top: 5px solid var(--yellow-primary);
+  border-radius: var(--radius-lg);
+  padding: 26px 14px 22px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  transition: all var(--transition);
+}
+
+.dev-member-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--blue-primary);
+}
+
+/* Frame Lingkaran Warna Kuning Developer */
+.dev-photo-circle {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid var(--yellow-primary);
+  box-shadow: 0 8px 22px rgba(234, 179, 8, 0.32);
+  background: #f1f5f9;
+  flex-shrink: 0;
+  transition: transform var(--transition);
+}
+
+.dev-member-card:hover .dev-photo-circle {
+  transform: scale(1.05);
+  box-shadow: 0 12px 28px rgba(234, 179, 8, 0.42);
+}
+
+.dev-circle-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dev-member-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.dev-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 50px;
+  background: var(--blue-primary);
+  color: #ffffff;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.35;
+  white-space: normal;
+}
+
+.dev-badge.badge-frontend {
+  background: var(--blue-primary);
+  color: #ffffff;
+  border: 1px solid var(--blue-primary);
+}
+
+.dev-badge.badge-uiux {
+  background: var(--yellow-tag-bg);
+  color: var(--yellow-dark);
+  border: 1px solid var(--yellow-border);
+}
+
+.dev-badge.badge-copywriter {
+  background: var(--blue-light);
+  color: var(--blue-primary);
+  border: 1px solid var(--blue-border);
+}
+
+.dev-name {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--blue-dark);
+  line-height: 1.35;
+}
+
+.dev-school {
+  font-size: 0.78rem;
+  color: var(--yellow-dark);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* --- Dokumentasi Pengerjaan --- */
+.dokum-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 8px;
+}
+
+.dokum-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dokum-title {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--blue-dark);
+}
+
+.dokum-lead {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.dokum-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.dokum-card {
+  background: var(--card-bg);
+  border: 1px solid var(--blue-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition);
+}
+
+.dokum-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--blue-primary);
+}
+
+.dokum-img-wrap {
+  overflow: hidden;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.dokum-img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.dokum-card:hover .dokum-img {
+  transform: scale(1.04);
+}
+
+.dokum-card-info {
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dokum-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 50px;
+  background: var(--yellow-tag-bg);
+  color: var(--yellow-dark);
+  border: 1px solid var(--yellow-border);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  width: fit-content;
+}
+
+.dokum-caption {
+  font-size: 0.9rem;
+  color: #334155;
+  line-height: 1.75;
+}
+
+/* --- Credit Card Kolaboratif --- */
+.dev-credit-card {
+  background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-primary) 100%);
+  border: 2px solid var(--yellow-primary);
+  border-radius: var(--radius-lg);
+  padding: 32px 40px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  box-shadow: var(--shadow-md);
+}
+
+.credit-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--yellow-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.credit-name {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.3;
+}
+
+.credit-sub {
+  font-size: 0.84rem;
+  color: #bfdbfe;
+  margin-top: 4px;
+}
+
+.credit-stack-item {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--yellow-primary);
+  font-style: italic;
+  letter-spacing: 0.02em;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .dev-team-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 992px) {
+  .dev-credit-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 768px) {
+  .dev-team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .dokum-grid {
+    grid-template-columns: 1fr;
+  }
+  .dev-member-card {
+    padding: 22px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dev-team-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   BACK TO TOP
+   ============================================================ */
+.back-to-top {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 44px;
+  height: 44px;
+  background: var(--blue-primary);
+  color: #ffffff;
+  border: 2px solid var(--yellow-primary);
+  border-radius: 50%;
+  font-size: 1.1rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 16px rgba(29, 78, 216, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: all var(--transition);
+  z-index: 999;
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background: var(--blue-hover);
+  transform: translateY(-2px);
+}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+[data-aos] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+[data-aos].aos-animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================================
+   RESPONSIVE DESIGN
+   ============================================================ */
+@media (max-width: 992px) {
+  .info-dual-grid {
+    grid-template-columns: 1fr;
+  }
+  .home-pillars-grid {
+    grid-template-columns: 1fr;
+  }
+  .home-cta-box {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .timeline-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .outfit-showcase-box {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .outfit-desc {
+    text-align: left;
+  }
+  .logo-split-card {
+    grid-template-columns: 1fr;
+  }
+  .kegiatan-hero-card {
+    grid-template-columns: 1fr;
+  }
+  .belbar-features-grid {
+    grid-template-columns: 1fr;
+  }
+  .kegiatan-stats-row {
+    flex-direction: row;
+  }
+  .teachers-profiles-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .footer-main-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root { --nav-h: 68px; }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-menu {
+    position: fixed;
+    top: var(--nav-h);
+    left: 0;
+    right: 0;
+    background: var(--blue-hover);
+    flex-direction: column;
+    padding: 20px;
+    gap: 8px;
+    border-bottom: 3px solid var(--yellow-primary);
+    transform: translateY(-130%);
+    transition: transform var(--transition);
+    z-index: 999;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  }
+
+  .nav-menu.open {
+    transform: translateY(0);
+  }
+
+  .nav-link {
+    display: block;
+    text-align: center;
+    padding: 10px 16px;
+  }
+
+  .timeline-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .teachers-profiles-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .element-details {
+    grid-template-columns: 1fr;
+  }
+
+  .story-main-card,
+  .outfit-showcase-box,
+  .logo-split-card,
+  .kegiatan-hero-card,
+  .pillar-card,
+  .teacher-profile-card {
+    padding: 24px 20px;
+  }
+
+  .footer-main-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .footer-bottom-bar {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
+
+  .study-list-grid {
+    grid-template-columns: 1fr;
+  }
+}
