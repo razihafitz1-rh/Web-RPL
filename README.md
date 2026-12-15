@@ -1,6 +1,6 @@
 ### WEBSITE SMKN2 BALIKPAPAN JURUSAN RPL
 
-### LIVE SERVER
+### LIVE SERVER:
 ```
 https://razihafitz1-rh.github.io/Web-RPL/
 ```
