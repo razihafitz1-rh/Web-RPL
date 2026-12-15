@@ -28,8 +28,7 @@
         <li><a href="index.html" class="nav-link active">Home</a></li>
         <li><a href="story.html" class="nav-link">Sejarah</a></li>
         <li><a href="logo.html" class="nav-link">Logo</a></li>
-        <li><a href="guru.html" class="nav-link">Guru Jurusan</a></li>
-        <li><a href="kegiatan.html" class="nav-link">Kegiatan Rutinan</a></li>
+        <li><a href="kegiatan.html" class="nav-link">Learning Community</a></li>
         <li><a href="developer.html" class="nav-link">Web Developer</a></li>
       </ul>
     </div>
@@ -48,6 +47,38 @@
           <img src="assets/images/logo.png" alt="Logo RPL SMKN 2 Balikpapan" class="hero-center-logo" />
           <h1 class="hero-welcome-title">WELCOME TO REKAYASA PERANGKAT LUNAK</h1>
           <p class="hero-welcome-school">SMK Negeri 2 Balikpapan</p>
+
+          <!-- Banner di bawah Title -->
+          <div class="hero-banner-wrapper" id="heroBanner">
+            <div class="hero-banner-inner">
+              <div class="hero-banner-carousel">
+                <div class="hero-banner-slide active">
+                  <img src="assets/images/banner-1.jpg" alt="Kunjungan Industri RPL SMKN 2 Balikpapan di PLN UP3 Balikpapan" class="hero-banner-img" />
+                  <div class="hero-banner-overlay"></div>
+                  <div class="hero-banner-caption">
+                    <span class="hero-banner-tag">Kunjungan Industri</span>
+                    <h2 class="hero-banner-caption-title">PLN UP3 Balikpapan</h2>
+                    <p class="hero-banner-caption-sub">Memperluas wawasan dunia kerja dan ekosistem teknologi industri bersama guru &amp; siswa RPL.</p>
+                  </div>
+                </div>
+                <div class="hero-banner-slide">
+                  <img src="assets/images/banner-2.jpg" alt="Kegiatan Seminar dan Edukasi Siswa RPL SMKN 2 Balikpapan" class="hero-banner-img" />
+                  <div class="hero-banner-overlay"></div>
+                  <div class="hero-banner-caption">
+                    <span class="hero-banner-tag">Seminar &amp; Edukasi</span>
+                    <h2 class="hero-banner-caption-title">Pembekalan Kompetensi Digital</h2>
+                    <p class="hero-banner-caption-sub">Kolaborasi aktif siswa dan pendidik RPL SMKN 2 Balikpapan dalam sesi pemaparan materi industri.</p>
+                  </div>
+                </div>
+              </div>
+              <button class="hero-banner-btn hero-banner-prev" id="bannerPrev" aria-label="Banner Sebelumnya">&#10094;</button>
+              <button class="hero-banner-btn hero-banner-next" id="bannerNext" aria-label="Banner Berikutnya">&#10095;</button>
+              <div class="hero-banner-dots">
+                <button class="hero-banner-dot active" data-index="0" aria-label="Banner 1"></button>
+                <button class="hero-banner-dot" data-index="1" aria-label="Banner 2"></button>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- Section Sekilas RPL (DI ATAS SEBELUM CARD SWIPE) -->
@@ -248,18 +279,77 @@
 
         </div>
 
-        <!-- Banner Edukasi Penjelajah Halaman -->
-        <div class="home-cta-box" data-aos="fade-up">
-          <div class="cta-text-side">
-            <h3>Jelajahi Profil Jurusan RPL</h3>
-            <p>Ketahui rekam jejak sejarah, makna filosofis logo, para pendidik kompeten, hingga kegiatan rutinan komunitas siswa.</p>
-          </div>
-          <div class="cta-action-side">
-            <a href="story.html" class="btn-cta btn-cta-gold">Lihat Sejarah</a>
-            <a href="guru.html" class="btn-cta btn-cta-outline">Guru Jurusan</a>
-          </div>
+
+      </div>
+    </section>
+
+    <!-- ===== SECTION GURU JURUSAN (PALING BAWAH) ===== -->
+    <section class="section teachers-home-section" id="guru">
+      <div class="container teachers-container" data-aos="fade-up">
+        <div class="teachers-home-header">
+          <h2 class="teachers-home-title">Guru <span class="highlight-blue">Jurusan</span></h2>
+          <p class="teachers-home-lead">Jajaran guru produktif dan pendidik kejuruan Rekayasa Perangkat Lunak SMKN 2 Balikpapan</p>
         </div>
 
+        <div class="teachers-profiles-grid">
+
+          <!-- 1. Sri Wahyuni, S.Kom -->
+          <div class="teacher-profile-card lead-card">
+            <div class="teacher-photo-circle">
+              <img src="assets/images/sri-wahyuni.jpg" alt="Foto Sri Wahyuni, S.Kom" class="teacher-circle-img" style="object-position: center 5%;" />
+            </div>
+            <div class="teacher-info">
+              <span class="teacher-badge-tag badge-lead">Kaprok Jurusan RPL</span>
+              <h3 class="teacher-name-h2">Sri Wahyuni, S.Kom</h3>
+              <p class="teacher-desc-text">
+                Kepala Program Keahlian Rekayasa Perangkat Lunak SMKN 2 Balikpapan yang memimpin tata kelola kejuruan, pembinaan kompetensi, dan kurikulum digital.
+              </p>
+            </div>
+          </div>
+
+          <!-- 2. Rusma Hidayah, S.Kom -->
+          <div class="teacher-profile-card member-card">
+            <div class="teacher-photo-circle">
+              <img src="assets/images/rusma.jpg" alt="Foto Rusma Hidayah, S.Kom" class="teacher-circle-img" style="object-position: center 10%;" />
+            </div>
+            <div class="teacher-info">
+              <span class="teacher-badge-tag badge-kejuruan">Guru Produktif RPL</span>
+              <h3 class="teacher-name-h2">Rusma Hidayah, S.Kom</h3>
+              <p class="teacher-desc-text">
+                Tenaga pendidik kejuruan yang mengampu mata pelajaran Basis Data (Database), membimbing siswa dalam perancangan, pengelolaan, dan optimasi sistem basis data.
+              </p>
+            </div>
+          </div>
+
+          <!-- 3. Ike Kusuma Wardani, S.Kom -->
+          <div class="teacher-profile-card member-card">
+            <div class="teacher-photo-circle">
+              <img src="assets/images/ike.jpg" alt="Foto Ike Kusuma Wardani, S.Kom" class="teacher-circle-img" style="object-position: center 12%;" />
+            </div>
+            <div class="teacher-info">
+              <span class="teacher-badge-tag badge-kejuruan">Guru Produktif RPL</span>
+              <h3 class="teacher-name-h2">Ike Kusuma Wardani, S.Kom</h3>
+              <p class="teacher-desc-text">
+                Tenaga pendidik kejuruan yang mengampu kompetensi logika pemrograman, kecerdasan buatan (AI), dan rekayasa sistem komputasi.
+              </p>
+            </div>
+          </div>
+
+          <!-- 4. Bambang Herlandi, S.Kom -->
+          <div class="teacher-profile-card member-card">
+            <div class="teacher-photo-circle">
+              <img src="assets/images/bambang.jpg" alt="Foto Bambang Herlandi, S.Kom" class="teacher-circle-img" style="object-position: center 5%;" />
+            </div>
+            <div class="teacher-info">
+              <span class="teacher-badge-tag badge-kejuruan">Guru Produktif RPL/DKV</span>
+              <h3 class="teacher-name-h2">Bambang Herlandi, S.Kom</h3>
+              <p class="teacher-desc-text">
+                Tenaga pendidik kejuruan lintas rumpun RPL dan DKV yang membimbing aspek desain teknologi antarmuka dan rekayasa media digital.
+              </p>
+            </div>
+          </div>
+
+        </div>
       </div>
     </section>
   </main>
@@ -293,8 +383,7 @@
             <li><a href="index.html">Home</a></li>
             <li><a href="story.html">Sejarah</a></li>
             <li><a href="logo.html">Logo</a></li>
-            <li><a href="guru.html">Guru Jurusan</a></li>
-            <li><a href="kegiatan.html">Kegiatan Rutinan</a></li>
+            <li><a href="kegiatan.html">Learning Community</a></li>
             <li><a href="developer.html">Web Developer</a></li>
           </ul>
         </div>

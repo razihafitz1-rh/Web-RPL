@@ -198,4 +198,51 @@
     updateSlider(0);
   }
 
+  /* ---------- Hero Banner Slideshow (Home) ---------- */
+  const heroBanner = document.getElementById('heroBanner');
+  if (heroBanner) {
+    const bannerSlides = heroBanner.querySelectorAll('.hero-banner-slide');
+    const bannerDots = heroBanner.querySelectorAll('.hero-banner-dot');
+    const bannerPrev = document.getElementById('bannerPrev');
+    const bannerNext = document.getElementById('bannerNext');
+    let bannerIndex = 0;
+    let bannerTimer = null;
+
+    const showBannerSlide = (index) => {
+      bannerIndex = (index + bannerSlides.length) % bannerSlides.length;
+      bannerSlides.forEach((slide, i) => slide.classList.toggle('active', i === bannerIndex));
+      bannerDots.forEach((dot, i) => dot.classList.toggle('active', i === bannerIndex));
+    };
+
+    const startAutoBanner = () => {
+      if (bannerSlides.length <= 1) return;
+      clearInterval(bannerTimer);
+      bannerTimer = setInterval(() => showBannerSlide(bannerIndex + 1), 5000);
+    };
+
+    if (bannerPrev) {
+      bannerPrev.addEventListener('click', () => {
+        showBannerSlide(bannerIndex - 1);
+        startAutoBanner();
+      });
+    }
+
+    if (bannerNext) {
+      bannerNext.addEventListener('click', () => {
+        showBannerSlide(bannerIndex + 1);
+        startAutoBanner();
+      });
+    }
+
+    bannerDots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const idx = parseInt(dot.dataset.index, 10);
+        showBannerSlide(idx);
+        startAutoBanner();
+      });
+    });
+
+    startAutoBanner();
+  }
+
 })();
